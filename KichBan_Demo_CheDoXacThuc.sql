@@ -309,6 +309,7 @@ WHERE c.session_id = @@SPID;
 SELECT TOP 5 MaSinhVien, HoTen, Email, DiemGPA 
 FROM SecurityDemo.dbo.SinhVien;
 GO
+   /* =========================================================================================
 --BƯỚC 5: KIỂM CHỨNG XÁC THỰC MẬT KHẨU SAI VÀ PHÂN TÍCH SQL SERVER ERROR LOG (MIXED MODE)
 - Điều kiện: SQL Server đang ở chế độ Mixed Mode (sau Bước 4).
 - Thao tác trước khi chạy:
@@ -329,7 +330,7 @@ EXEC xp_readerrorlog 0, 1, N'Login_SinhVien_Demo';
 EXEC xp_readerrorlog 0, 1, N'18456';
 
 /* =========================================================================================
-   BƯỚC 5 (TÙY CHỌN): DỌN DẸP TÀI KHOẢN THỬ NGHIỆM SAU KHI DEMO XONG
+   BƯỚC 6 (TÙY CHỌN): DỌN DẸP TÀI KHOẢN THỬ NGHIỆM SAU KHI DEMO XONG
 ========================================================================================= */
 /*
 USE SecurityDemo;
