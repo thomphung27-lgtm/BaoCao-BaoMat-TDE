@@ -309,7 +309,24 @@ WHERE c.session_id = @@SPID;
 SELECT TOP 5 MaSinhVien, HoTen, Email, DiemGPA 
 FROM SecurityDemo.dbo.SinhVien;
 GO
+--BƯỚC 5: KIỂM CHỨNG XÁC THỰC MẬT KHẨU SAI VÀ PHÂN TÍCH SQL SERVER ERROR LOG (MIXED MODE)
+- Điều kiện: SQL Server đang ở chế độ Mixed Mode (sau Bước 4).
+- Thao tác trước khi chạy:
+  1. Trên SSMS, bấm Connect -> Database Engine -> Chọn "SQL Server Authentication".
+  2. Nhập Login: Login_SinhVien_Demo | Password: SaiMatKhau@123 (cố tình nhập sai) -> Connect.
+  3. [KẾT QUẢ TRÊN SSMS]: Báo lỗi chung "Login failed for user 'Login_SinhVien_Demo'. (Error: 18456)".
+- Quay lại tab truy vấn của tài khoản quản trị Windows và chạy đoạn lệnh dưới đây để đối chiếu log:
+========================================================================================= */
+USE master;
+GO
 
+-- 1. Truy vấn dòng log chứa tên tài khoản và lý do từ chối chi tiết
+-- [KẾT QUẢ KỲ VỌNG]: Login failed for user 'Login_SinhVien_Demo'. Reason: Password did not match that for the login provided.
+EXEC xp_readerrorlog 0, 1, N'Login_SinhVien_Demo';
+
+-- 2. Truy vấn dòng log chứa mã trạng thái lỗi nội bộ
+-- [KẾT QUẢ KỲ VỌNG]: Error: 18456, Severity: 14, State: 8 (Sai mật khẩu, phân biệt với State: 58 ở Bước 3)
+EXEC xp_readerrorlog 0, 1, N'18456';
 
 /* =========================================================================================
    BƯỚC 5 (TÙY CHỌN): DỌN DẸP TÀI KHOẢN THỬ NGHIỆM SAU KHI DEMO XONG
